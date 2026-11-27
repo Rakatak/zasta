@@ -10,7 +10,7 @@ A simple React and Dashboard for manually matching incoming payments to invoices
 - Splits a payment into platform, payment provider, and logistics fees.
 - Calculates the remaining merchant amount as fee values change.
 - Reviews the split in a confirmation modal before showing a success message.
-- Displays service errors in an error modal and disables the interface while data is loading.
+- Displays service errors in an error modal and disables the interface while data is loading. Can only be seen, when activating the comments in the InvoiceServices.
 
 ## Requirements
 
