@@ -1,7 +1,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { useServices } from '../context/ServiceContext';
-import { Payment } from '../services/PaymentService';
+import type { Payment } from '../types';
 
 export function usePaymentService() {
   const { paymentService } = useServices();
@@ -16,7 +16,10 @@ export function usePaymentService() {
     try {
       setLoading(true);
       const data = await paymentService.getPayment(randomPayment);
-      setPayment(JSON.parse(data) as Payment);
+      if (!data) {
+        throw new Error(`Payment ${randomPayment} was not found`);
+      }
+      setPayment(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'PaymentService API error, please try again later');
     } finally {

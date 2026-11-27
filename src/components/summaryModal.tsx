@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Invoice } from "../services/InvoiceService";
+import type { Invoice } from "../types";
 
 export type AssignedSplit = {
   id: string;

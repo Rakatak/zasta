@@ -1,6 +1,5 @@
 import { useId, useState } from "react";
-import { Invoice } from "../services/InvoiceService";
-import { Payment } from "../services/PaymentService";
+import type { Invoice, Payment } from "../types";
 
 // Helper function to get the invoice label pretty for display
 const getInvoiceLabel = (invoice: Invoice) =>
@@ -17,6 +16,7 @@ export default function InvoiceField({
   invoices,
   onAssignInvoice,
 }: InvoiceFieldProps) {
+  
   const suggestionsId = useId();
   const [search, setSearch] = useState("");
   const [invoice, setInvoice] = useState<Invoice>();

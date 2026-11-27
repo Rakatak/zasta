@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import SummaryModal, { type AssignedSplit } from "./summaryModal";
-import type { Invoice } from "../services/InvoiceService";
+import type { Invoice } from "../types";
 
 const invoice: Invoice = { id: 1, customerName: "Apollo Creed" };
 const splits: AssignedSplit[] = [

@@ -1,5 +1,4 @@
-import { Payment } from "../services/PaymentService";
-
+import type { Payment } from "../types";
 
 type PaymentDetailsProps = {
   payment: Payment;

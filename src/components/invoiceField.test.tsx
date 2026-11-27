@@ -1,7 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import InvoiceField from "./invoiceField";
-import type { Invoice } from "../services/InvoiceService";
-import type { Payment } from "../services/PaymentService";
+import type { Invoice, Payment } from "../types";
 
 const payment: Payment = {
   id: 1,

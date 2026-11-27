@@ -3,12 +3,12 @@ import PaymentDetails from "../components/paymentDetails";
 import FeeSplitter from "../components/feeSplitter";
 import InvoiceField from "../components/invoiceField";
 import CardContainer from "../components/cardContainer";
-import Summary, { AssignedSplit } from "../components/summaryModal";
+import Summary, { type AssignedSplit } from "../components/summaryModal";
 import { useInvoiceService } from "../hooks/useInvoiceService";
 import { usePaymentService } from "../hooks/usePaymentService";
 import Success from "../components/successModal";
 import ErrorModal from "../components/errorModal";
-import { Invoice } from "../services/InvoiceService";
+import type { Invoice } from "../types";
 
 function App() {
   const { invoices, loading, error, assignPaymentToInvoices } =
@@ -17,7 +17,6 @@ function App() {
   const [isAssigned, setAssigned] = useState<boolean>(false);
   const [isSplitConfirmed, setSplitConfirmed] = useState<boolean>(false);
   const [isSuccess, setSuccess] = useState<boolean>(false);
-  const [currency, setCurrency] = useState<string>("");
   const [splits, setSplits] = useState<AssignedSplit[]>([]);
   const [invoice, setInvoice] = useState<Invoice>();
 
@@ -44,7 +43,6 @@ function App() {
             onAssignInvoice={(invoice: Invoice | undefined, isAssigned: boolean) => {
               setInvoice(invoice);
               setAssigned(isAssigned);
-              if (invoice) setCurrency(payment.currency);
             }}
           />
         </CardContainer>
@@ -56,7 +54,7 @@ function App() {
         >
           <FeeSplitter
             amount={payment.amount}
-            currency={currency}
+            currency={payment.currency}
             onConfirmSplit={(confirmedSplits) => {
               setSplits(confirmedSplits);
               setSplitConfirmed(true);
@@ -69,7 +67,7 @@ function App() {
       <Summary
         open={isSplitConfirmed}
         splits={splits}
-        currency={currency}
+        currency={payment.currency}
         invoice={invoice!}
         onClose={() => setSplitConfirmed(false)}
         onConfirm={() => {

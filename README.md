@@ -40,7 +40,7 @@ Run these commands from `my-app`:
 
 ## Data and services
 
-Payment and invoice data are static resources `src/data/`. The service classes in `src/services/` return that static data after a simulated one-second delay; no external API or database is required.
+Payment and invoice data are static fixtures in `src/data/`. The service classes in `src/services/` return typed data after a simulated one-second delay; no external API or database is required.
 
 ## Project structure
 
@@ -51,6 +51,7 @@ src/
   data/         Sample payments and invoices
   hooks/        Data-loading hooks
   services/     Fixture-backed service classes
+  types.ts      Shared payment and invoice types
 ```
 
 ## Technology

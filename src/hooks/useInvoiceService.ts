@@ -1,7 +1,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { useServices } from '../context/ServiceContext';
-import { Invoice } from '../services/InvoiceService';
+import type { Invoice } from '../types';
 
 export function useInvoiceService() {
   const { invoiceService } = useServices();
@@ -14,7 +14,7 @@ export function useInvoiceService() {
     try {
       setLoading(true);
       const data = await invoiceService.getInvoices();
-      setInvoices(JSON.parse(data) as Invoice[]);
+      setInvoices(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'InvoiceService API error, please try again later');
     } finally {

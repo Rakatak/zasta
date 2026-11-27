@@ -1,29 +1,24 @@
 import { invoices } from "../data/invoices";
-
-export interface Invoice {
-  id: number;
-  customerName: string;
-  assignedPayment?: number;
-}
+import type { Invoice, InvoiceAssignmentResult } from "../types";
 
 export class InvoiceService {
-
   // Added timeouts to all functions to simulate delay of real api calls
-  async getInvoices() {
-
+  async getInvoices(): Promise<Invoice[]> {
     await new Promise((resolve) => setTimeout(resolve, 1000));
     // following comment be used for testing error handling in useInvoiceService hook
     // throw new Error("InvoiceService API error fetching invoices, please try again later");
-    return JSON.stringify(invoices);
+    return invoices;
   }
 
-  async assignPayment(invoice: Invoice, paymentId: number) {
+  async assignPayment(
+    invoice: Invoice,
+    paymentId: number,
+  ): Promise<InvoiceAssignmentResult> {
     // hypothetical post request to store the assignment of the payment to the invoice
     await new Promise((resolve) => setTimeout(resolve, 1000));
-    return JSON.stringify({
-      "status": "success",
-      "message": "Payment as assigned"
-    }
-    )
+    return {
+      status: "success",
+      message: "Payment as assigned",
+    };
   }
 }

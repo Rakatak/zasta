@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import PaymentDetails from "./paymentDetails";
-import type { Payment } from "../services/PaymentService";
+import type { Payment } from "../types";
 
 const payment: Payment = {
   id: 1,
