@@ -11,9 +11,16 @@ import ErrorModal from "../components/errorModal";
 import type { Invoice } from "../types";
 
 function App() {
+
   const { invoices, loading, error, assignPaymentToInvoices } =
-    useInvoiceService();
+  useInvoiceService();
   const { payment, pLoading, pError } = usePaymentService();
+  
+  // If I had more time, I would have edited the state management to be more uniform
+  // The idea would have been to have one reducer that encapsulate the whole workflow, 
+  // going through each step: Get Payment -> Assign -> Split Fees -> Confirm
+  // The reducer would centralize and unify all states together, 
+  // making state managment more streamlined and also the code more readable
   const [isAssigned, setAssigned] = useState<boolean>(false);
   const [isSplitConfirmed, setSplitConfirmed] = useState<boolean>(false);
   const [isSuccess, setSuccess] = useState<boolean>(false);
